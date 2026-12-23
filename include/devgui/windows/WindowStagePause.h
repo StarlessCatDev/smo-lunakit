@@ -37,6 +37,8 @@ public:
 
     void requestPause() { mShouldPause = true; };
 
+    void requestAdvance() { mIsAdvanceFrame = true; };
+
     al::NerveKeeper* getPreviousNerveKeeper() { return &mPreviousNerveKeeper; }
 
     al::NerveStateCtrl::State* getPreviousState() { return mPreviousState; }

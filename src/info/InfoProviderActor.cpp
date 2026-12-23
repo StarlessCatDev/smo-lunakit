@@ -52,6 +52,7 @@ void InfoProviderActor::displayImpl() {
         ImGui::TreePop();
     }
 }
+
 void InfoProviderActor::renderImpl(RenderInfo info) {
     auto actor = getKey<Key>();
 
@@ -81,6 +82,7 @@ void InfoProviderActor::displayActor(al::LiveActor* actor) {
     else
         display<InfoProviderActor>(actor);
 }
+
 void InfoProviderActor::renderActor(RenderInfo info, al::LiveActor* actor) {
     const char* name = typeid(*actor).name();
 
@@ -123,6 +125,7 @@ void InfoProviderActor::displayPose() {
     ImGuiHelper::Vector3Drag("Rotation", "Pose Keeper Rotation", poseKeep->getRotatePtr(), 1.f, 360.f);
     ImGuiHelper::QuatDrag("Quaternion", "Pose Keeper Quaternion", poseKeep->getQuatPtr());
 }
+
 void InfoProviderActor::renderPose() {
     auto actor = getKey<Key>();
     auto poseKeep = actor->getPoseKeeper();
@@ -231,6 +234,7 @@ void InfoProviderActor::displaySensors() {
         }
     }
 }
+
 void InfoProviderActor::renderSensors(RenderInfo info) {
     auto actor = getKey<Key>();
     auto sensorKeep = actor->getHitSensorKeeper();

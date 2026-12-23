@@ -54,11 +54,13 @@ void InfoProviderEventFlow::displayImpl() {
         ImGui::TreePop();
     }
 }
+
 void InfoProviderEventFlow::renderImpl(RenderInfo info) {
     auto eventFlow = getKey<Key>();
     if (eventFlow->mCurrentNode)
         InfoProviderEventFlowNode::renderNode(info, eventFlow->mCurrentNode);
 }
+
 void InfoProviderEventFlow::getNameImpl(sead::BufferedSafeString* buffer) const {
     auto eventFlow = getKey<Key>();
     buffer->format("Event Flow ('%s' for '%s')", eventFlow->mName, typeid(*eventFlow->mActor).name());
@@ -76,11 +78,13 @@ void InfoProviderEventFlowNode::displayImpl() {
         ImGui::TreePop();
     }
 }
+
 void InfoProviderEventFlowNode::renderImpl(RenderInfo info) {
     auto node = getKey<Key>();
     if (node->mNerveKeeper)
         render<InfoProviderNerveKeeper>(info, node->mNerveKeeper);
 }
+
 void InfoProviderEventFlowNode::getNameImpl(sead::BufferedSafeString* buffer) const {
     auto node = getKey<Key>();
     buffer->format("Event Flow Node ('%s' for '%s')", node->mName, demangleTypeName(typeid(*node->mActor).name()));
@@ -94,6 +98,7 @@ void InfoProviderEventFlowNode::displayNode(al::EventFlowNode* node) {
     else
         display<InfoProviderEventFlowNode>(node);
 }
+
 void InfoProviderEventFlowNode::renderNode(RenderInfo info, al::EventFlowNode* node) {
     const char* name = typeid(*node).name();
 
@@ -183,6 +188,7 @@ void InfoProviderEventFlowNodeMessageBalloon::displayImpl() {
         ImGui::Text("Can Talk: true");
     }
 }
+
 void InfoProviderEventFlowNodeMessageBalloon::renderImpl(RenderInfo info) {
     InfoProviderEventFlowNode::renderImpl(info);
 

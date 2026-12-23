@@ -10,9 +10,9 @@ public:
 
     //    void updateWin() override;
     bool tryUpdateWinDisplay() override;
-
-private:
     bool isStartTAS = false;
     bool isStartRecord = false;
     bool isStartReplay = false;
+
+private:
 };

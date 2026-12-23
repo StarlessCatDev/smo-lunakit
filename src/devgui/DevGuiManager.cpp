@@ -36,6 +36,7 @@
 #include "devgui/windows/WindowHitboxes.h"
 #include "devgui/windows/WindowInfo.h"
 #include "devgui/windows/WindowInput.h"
+#include "devgui/windows/WindowKeyboardHotkeys.h"
 #include "devgui/windows/WindowMemoryManage.h"
 #include "devgui/windows/WindowMoonRefresh.h"
 #include "devgui/windows/WindowStagePause.h"
@@ -74,6 +75,7 @@ void DevGuiManager::createElements() {
     createWindow<WindowTASTools>(windowNameTasTools, false, tasGroup);
     createWindow<WindowTASInfo>(windowNameTasInfo, false, tasGroup);
     createWindow<WindowDupHotkeys>(windowNameDupHotkeys, false);
+    createWindow<WindowKeyboardHotkeys>(windowNameKbHotkeys, false);
     createWindow<WindowMoonRefresh>(windowNameMoonRefresh, false);
     createWindow<WindowInput>(windowNameInput, false);
     createWindow<WindowStagePause>(windowNameStagePause, false);

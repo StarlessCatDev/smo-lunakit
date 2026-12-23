@@ -16,6 +16,7 @@ void CategoryActorInspectors::updateCat() {
         provider->render(InfoProviderBase::RenderInfo{.renderSelf = true, .forceRenderChildren = false});
     });
 }
+
 void CategoryActorInspectors::updateCatDisplay() {
     if (mProviders.mSize == 0)
         ImGui::TextDisabled("No Inspectors added yet!");
@@ -35,9 +36,11 @@ void CategoryActorInspectors::resetScene() {
 void CategoryActorInspectors::addProvider(const void* key, InfoProviderBase* provider) {
     mProviders.insert(key, provider);
 }
+
 void CategoryActorInspectors::removeProvider(const void* key) {
     mPendingDelete = key;
 }
+
 bool CategoryActorInspectors::hasProvider(const void* key) const {
     return mProviders.find(key) != nullptr;
 }

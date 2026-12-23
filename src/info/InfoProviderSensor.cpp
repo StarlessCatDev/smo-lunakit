@@ -109,6 +109,7 @@ void InfoProviderSensor::displayImpl() {
         ImGui::TreePop();
     }
 }
+
 void InfoProviderSensor::renderImpl(RenderInfo info) {
     auto sensor = getKey<Key>();
     if (info.renderSelf && al::isSensorValid(sensor))

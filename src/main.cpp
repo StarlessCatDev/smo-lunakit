@@ -203,7 +203,7 @@ void draw() {
 HkTrampoline GameSystemInit = [](TrampolineStatic(), GameSystem* thisPtr) -> void {
     nn::nifm::Initialize();
 
-    // creates heap for LunaKit at 10MB directly off the Stationed heap
+    // creates heap for LunaKit at 10MiB directly off the Stationed heap
     lkHeap = sead::ExpHeap::create(10_MB, "LunaKitHeap", al::getStationedHeap(), 8, sead::Heap::HeapDirection::cHeapDirection_Forward, false);
     lkHeap->enableLock(true);
 

@@ -17,6 +17,7 @@ public:
     void updateWin() override;
 
     CategoryActorList* getListCategory() const { return mCatList; }
+
     CategoryActorInspectors* getInspectorsCategory() const { return mCatInspectors; }
 
     bool addProvider(const void* key, InfoProviderBase* provider);

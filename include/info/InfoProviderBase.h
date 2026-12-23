@@ -16,6 +16,7 @@ public:
     };
 
     InfoProviderBase(void* key, bool hasVisuals) : mKey(key), mHasVisuals(hasVisuals) {}
+
     virtual ~InfoProviderBase() {}
 
     /// Displays data with ImGui
@@ -91,6 +92,7 @@ protected:
     T* getKey() {
         return static_cast<T*>(mKey);
     }
+
     template <class T>
     const T* getKey() const {
         return static_cast<T*>(mKey);

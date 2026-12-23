@@ -31,6 +31,7 @@ void WindowInput::drawButtonRect(const ImVec2& pos, InputCallback callback, ImU3
 
 void WindowInput::drawDisplay(ImVec2 posIn, sead::BitFlag<u32> padHold, sead::Vector2f lStick, sead::Vector2f rStick, const char* player,
                               const char* taser) {
+    posIn.y += 10;
     ImVec2 pos = posIn;
     pos.x -= 200;
     pos.y -= 100;
@@ -145,13 +146,13 @@ bool WindowInput::tryUpdateWinDisplay() {
         saveData->queueSaveWrite();
     ImGui::PushItemWidth(100);
     ImGui::PushID("1Paaaaaaaaaa");
-    if (ImGui::DragFloat(" ", &mPos.x, 1, 200, 1600, "%.1f"))
+    if (ImGui::DragFloat(" ", &mPos.x, 1, 200, 1920, "%.1f"))
         saveData->queueSaveWrite();
     ImGui::PopID();
     ImGui::PushID("1P2aaaaaaaaaa");
 
     ImGui::SameLine();
-    if (ImGui::DragFloat("Position", &mPos.y, 1, 200, 910, "%.1f"))
+    if (ImGui::DragFloat("Position", &mPos.y, 1, 200, 1080, "%.1f"))
         saveData->queueSaveWrite();
     ImGui::PopID();
     ImGui::PopItemWidth();
@@ -161,12 +162,12 @@ bool WindowInput::tryUpdateWinDisplay() {
     if (mIs2P) {
         ImGui::PushItemWidth(100);
         ImGui::PushID("2Paaaaaaaaaa");
-        if (ImGui::DragFloat(" ", &mPos2.x, 1, 200, 1600, "%.1f"))
+        if (ImGui::DragFloat(" ", &mPos2.x, 1, 200, 1920, "%.1f"))
             saveData->queueSaveWrite();
         ImGui::PopID();
         ImGui::PushID("2P2aaaaaaaaaa");
         ImGui::SameLine();
-        if (ImGui::DragFloat("Position P2", &mPos2.y, 1, 200, 910, "%.1f"))
+        if (ImGui::DragFloat("Position P2", &mPos2.y, 1, 200, 1080, "%.1f"))
             saveData->queueSaveWrite();
         ImGui::PopID();
         ImGui::PopItemWidth();

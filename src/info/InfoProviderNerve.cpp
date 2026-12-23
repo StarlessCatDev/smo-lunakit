@@ -45,6 +45,7 @@ void InfoProviderNerveKeeper::displayImpl() {
         }
     }
 }
+
 void InfoProviderNerveKeeper::renderImpl(RenderInfo info) {
     auto nerveKeeper = getKey<Key>();
     if (!nerveKeeper->mStateCtrl || nerveKeeper->mStateCtrl->mStateCount == 0)
@@ -55,6 +56,7 @@ void InfoProviderNerveKeeper::renderImpl(RenderInfo info) {
         InfoProviderNerveState::renderState(info, state->state);
     }
 }
+
 void InfoProviderNerveKeeper::getNameImpl(sead::BufferedSafeString* buffer) const {
     auto nerveKeeper = getKey<Key>();
     buffer->format("Nerve Keeper ('%s')", demangleTypeName(typeid(*nerveKeeper->mParent).name()));
@@ -66,12 +68,14 @@ void InfoProviderNerveState::displayImpl() {
     if (nerveKeeper)
         display<InfoProviderNerveKeeper>(nerveKeeper);
 }
+
 void InfoProviderNerveState::renderImpl(RenderInfo info) {
     auto state = getKey<Key>();
     auto nerveKeeper = state->getNerveKeeper();
     if (nerveKeeper)
         render<InfoProviderNerveKeeper>(info, nerveKeeper);
 }
+
 void InfoProviderNerveState::getNameImpl(sead::BufferedSafeString* buffer) const {
     auto state = getKey<Key>();
     buffer->format("Nerve State ('%s' on '%s')", demangleTypeName(typeid(*state).name()), demangleTypeName(typeid(*state->mKeeper->mParent).name()));
@@ -84,6 +88,7 @@ void InfoProviderNerveState::displayState(al::NerveStateBase* state) {
         display<InfoProviderNerveState>(state);
     }
 }
+
 void InfoProviderNerveState::renderState(RenderInfo info, al::NerveStateBase* state) {
     if (false) {
         // TODO: Implement custom state providers

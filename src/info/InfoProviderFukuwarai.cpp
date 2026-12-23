@@ -118,6 +118,7 @@ void InfoProviderFukuwaraiFaceParts::displayImpl() {
 
     ImGui::Text("Score: %.3f", part->basePoints + part->distancePoints * distRate + part->anglePoints * angleRate);
 }
+
 void InfoProviderFukuwaraiFaceParts::renderImpl(RenderInfo info) {
     InfoProviderActor::renderImpl(info);
 
@@ -153,6 +154,7 @@ void InfoProviderFukuwaraiNpc::displayImpl() {
         ImGui::TreePop();
     }
 }
+
 void InfoProviderFukuwaraiNpc::renderImpl(RenderInfo info) {
     InfoProviderActor::renderImpl(info);
 
