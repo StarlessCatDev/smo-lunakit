@@ -3,8 +3,8 @@
 #include "al/Library/Collision/KCollisionServer.h"
 #include "al/Library/Shader/Block/UniformBlock.h"
 
-#include "agl/common/aglVertexAttribute.h"
-#include "agl/common/aglVertexBuffer.h"
+#include "vendor/agl/common/aglVertexAttribute.h"
+#include "vendor/agl/common/aglVertexBuffer.h"
 
 namespace al {
 

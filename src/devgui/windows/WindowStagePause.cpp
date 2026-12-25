@@ -98,8 +98,6 @@ void WindowStagePause::updateWin() {
 
 void WindowStagePause::tryTogglePause() {
     mIsStagePaused ? tryUnpauseScene() : tryPauseScene();
-    mIsStagePaused = !mIsStagePaused;
-    mIsPausing = !mIsPausing;
 }
 
 bool WindowStagePause::tryPauseScene() {
@@ -129,6 +127,8 @@ bool WindowStagePause::tryPauseScene() {
     stage->mStatePause->mIsPaused = true;
     stage->getNerveKeeper()->mCurrentNerve = &StageSceneNrvStagePause::sInstance;
     state->startState(&StageSceneNrvStagePause::sInstance);
+    mIsStagePaused = true;
+    mIsPausing = true;
 
     return true;
 }
@@ -151,6 +151,9 @@ bool WindowStagePause::tryUnpauseScene() {
     stage->getNerveKeeper()->mStateCtrl->tryEndCurrentState();
     *stage->getNerveKeeper() = mPreviousNerveKeeper;
     stage->getNerveKeeper()->mStateCtrl->mCurrentState = mPreviousState;
+
+    mIsStagePaused = false;
+    mIsPausing = false;
 
     return true;
 }

@@ -2,10 +2,9 @@
 
 #include "sead/container/seadPtrArray.h"
 #include "sead/container/seadStrTreeMap.h"
+#include "sead/heap/seadDisposer.h"
 
 #include "al/Library/Execute/ExecuteOrder.h"
-
-#include "heap/seadDisposer.h"
 
 namespace al {
 struct ExecuteSystemInitInfo;

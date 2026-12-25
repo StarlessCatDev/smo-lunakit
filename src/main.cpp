@@ -203,8 +203,8 @@ void draw() {
 HkTrampoline GameSystemInit = [](TrampolineStatic(), GameSystem* thisPtr) -> void {
     nn::nifm::Initialize();
 
-    // creates heap for LunaKit at 10MiB directly off the Stationed heap
-    lkHeap = sead::ExpHeap::create(10_MB, "LunaKitHeap", al::getStationedHeap(), 8, sead::Heap::HeapDirection::cHeapDirection_Forward, false);
+    // creates heap for LunaKit at 11MiB directly off the Stationed heap
+    lkHeap = sead::ExpHeap::create(11_MB, "LunaKitHeap", al::getStationedHeap(), 8, sead::Heap::HeapDirection::cHeapDirection_Forward, false);
     lkHeap->enableLock(true);
 
     Logger::instance().init(lkHeap);
@@ -212,7 +212,7 @@ HkTrampoline GameSystemInit = [](TrampolineStatic(), GameSystem* thisPtr) -> voi
 
     imgui::setup(lkHeap);
 
-    ExecuteHelper::createInstance(lkHeap);
+    // ExecuteHelper::createInstance(lkHeap);
     ShaderHelper::createInstance(lkHeap);
 
     al::CustomActorExecuteInfo::installHooks();
@@ -271,7 +271,7 @@ HkTrampoline RunTasHook = [](TrampolineStatic(), HakoniwaSequence* seq) -> void 
 extern "C" void hkMain() {
     GameSystemInit.installAtSym<"_ZN10GameSystem4initEv">();
     DrawMainHook.installAtSym<"_ZN10GameSystem8drawMainEv">();
-    ReplaceSeadPrint.installAtSym<"_ZN4sead6system5PrintEPKcz">();
+    // ReplaceSeadPrint.installAtSym<"_ZN4sead6system5PrintEPKcz">();
 
     // RandomGetU32.installAtSym<"_ZN4sead6Random6getU32Ev">();
 

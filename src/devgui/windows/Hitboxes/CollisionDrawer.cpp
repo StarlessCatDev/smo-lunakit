@@ -21,12 +21,12 @@
 
 #include "agl/common/aglDrawContext.h"
 #include "agl/common/aglShaderProgram.h"
-#include "agl/common/aglVertexBuffer.h"
 
 #include "custom/al/Library/Collision/CustomKCollisionServer.h"
 
 #include "devgui/windows/WindowHitboxes.h"
 #include "helpers/ShaderHelper.h"
+#include "vendor/agl/common/aglVertexBuffer.h"
 
 SEAD_SINGLETON_DISPOSER_IMPL(CollisionDrawer);
 

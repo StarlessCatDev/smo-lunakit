@@ -3,8 +3,8 @@
 #include "sead/controller/seadControllerMgr.h"
 #include "sead/prim/seadBitFlag.h"
 
-#include "Library/Controller/NpadController.h"
 #include "al/Library/Controller/InputFunction.h"
+#include "al/Library/Controller/NpadController.h"
 
 #include "devgui/DevGuiManager.h"
 #include "devgui/savedata/DevGuiSaveData.h"

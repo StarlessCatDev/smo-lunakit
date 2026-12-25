@@ -13,7 +13,7 @@
 
 #include "sead/container/seadPtrArray.h"
 
-#include "Library/Base/StringUtil.h"
+#include "al/Library/Base/StringUtil.h"
 
 #include "devgui/categories/CategoryBase.h"
 

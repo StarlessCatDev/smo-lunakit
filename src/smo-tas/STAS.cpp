@@ -82,6 +82,8 @@ void STAS::updateDir() {
         return;
     }
 
+    nn::fs::CloseDirectory(handle);
+
     delete[] mEntries;
     mEntries = entryBuffer;
     mEntryCount = entryCount;

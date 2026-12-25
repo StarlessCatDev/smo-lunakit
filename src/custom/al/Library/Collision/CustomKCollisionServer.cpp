@@ -2,6 +2,7 @@
 
 #include "hk/hook/Trampoline.h"
 
+#include "sead/math/seadVectorCalcCommon.h"
 #include "sead/prim/seadSafeString.h"
 
 #include "al/Library/Collision/CollisionDirector.h"
@@ -12,15 +13,14 @@
 #include "al/Library/Shader/Block/UniformBlock.h"
 
 #include "agl/common/aglGPUMemBlock.h"
-#include "agl/common/aglIndexStream.h"
 #include "agl/common/aglShaderLocation.h"
 #include "agl/common/aglShaderProgram.h"
 #include "agl/common/aglShaderProgramArchive.h"
-#include "agl/common/aglVertexAttribute.h"
-#include "agl/common/aglVertexBuffer.h"
 
 #include "helpers/ShaderHelper.h"
-#include "math/seadVectorCalcCommon.h"
+#include "vendor/agl/common/aglIndexStream.h"
+#include "vendor/agl/common/aglVertexAttribute.h"
+#include "vendor/agl/common/aglVertexBuffer.h"
 
 namespace al {
 
